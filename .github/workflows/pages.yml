@@ -1,4 +1,4 @@
-name: Publish Vector Zero
+name: Publish Airfield Afterglow
 on:
   push:
     branches: [ main ]

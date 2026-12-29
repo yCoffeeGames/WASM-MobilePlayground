@@ -12,7 +12,7 @@ with archive.open('rb') as file:
 check(digest==(base/'dist/SHA256SUMS').read_text().split()[0],'Archive SHA-256 mismatch')
 with zipfile.ZipFile(archive) as z:
     size=sum(info.file_size for info in z.infolist())
-    check(size<=200_000_000,'Published site exceeds 200 MB')
+    check(size<=300_000_000,'Published site exceeds 300 MB')
     files=set(z.namelist())
     check({'index.html','manifest.webmanifest','sw.js','wasm-cache.json','wasm-manifest.json'}<=files,'Missing entry points')
     check(len(files)==len(z.infolist()),'Duplicate files')

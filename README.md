@@ -1,43 +1,26 @@
-# VECTOR ZERO
+# Airfield Afterglow
 
-A four-minute drone survival game built in Unreal Engine 5.9 for WebGPU. Use current Chrome or Edge on a WebGPU-capable
-machine.
+[打开在线展示](https://ycoffeegames.github.io/WASM-MobilePlayground/)
 
-## 发布到 GitHub Pages
+一个使用 Unreal Engine 5.9 WebGPU 的机场美术展示关卡。使用 Quinn 自由漫游，查看 Sparrow 的角色材质和待机动画，沿跑道走入琥珀色标记的观景区观看烟花。请使用支持 WebGPU 的新版浏览器并直接在顶层标签页打开。
 
-新建空仓库，确认 Git LFS 可用，在 Settings → Pages 中选择 GitHub Actions。
-将下面命令中的 OWNER 和 REPOSITORY 替换为仓库所有者和名称。在当前目录执行后，工作流会校验大文件、
-解包并发布站点。后续只需推送 main。不要直接发布分支，也不要使用 GitHub 网页上传 ZIP。
-首次联网启动请等到主菜单出现，再测试离线重开。离线缓存依赖浏览器的存储策略。
+| 操作 | 键鼠 | 触屏 |
+| --- | --- | --- |
+| 移动、转向 | WASD、鼠标左键拖动或方向键 | 左摇杆、右侧滑动 |
+| 跑步、跳跃 | Shift、空格 | 跑步、跳跃按钮 |
+| 角色、机场、烟花 | 1、2、3 | 底部观测点 |
+| 返回自由漫游 | F | 漫游 |
+| 画质与音量 | Q 循环画质，右上角设置音量 | 右上角菜单 |
+| 隐藏性能面板 | H | 隐藏 / 显示 |
 
-## Publish
+每次改变观测点或画质后，先预热 5 秒，再采样 30 秒。平均 FPS、最低 FPS、1% Low 和 P95 帧时来自 UE 游戏帧。采样完成后实时曲线继续滚动。可重新采样，并将本次页面中的结果导出 CSV。建议锁定同一视角和窗口大小比较。可在 URL 后加 `?tier=forward` 或 `?tier=deferred` 请求对应渲染路径，实际选择取决于设备。
 
-Create an empty GitHub repository with Git LFS, Actions and Pages available. In Settings → Pages select **GitHub
-Actions** as the source. With Git LFS installed and the remote configured, push the main branch.
+首次联网启动后请等待场景完全加载，再测试离线。Android Chrome 可在菜单中选择安装应用，iOS Safari 可通过分享菜单添加到主屏幕。请横屏使用。浏览器与设备的 WebGPU 支持、可用内存和缓存策略均可能影响运行。
 
-```sh
-git remote add origin https://github.com/OWNER/REPOSITORY.git
-git push -u origin main
-```
+## 发布与验证
 
-The workflow downloads the archive through Git LFS, checks its SHA-256 digest and publishes only the unpacked site. Do
-not publish the branch directly. LFS storage and downloads count toward the account quota. No Unreal Engine installation
-or personal access token is needed on the runner.
+此仓库只包含打包的应用与部署脚本。main 分支使用 Git LFS 管理 dist/game.zip。GitHub Actions 拉取真实归档、验证 SHA-256、检查站点大小和入口、解包后上传至 Pages。请使用 GitHub Actions 作为 Pages 来源。LFS 下载与存储计入仓库所有者的配额。
 
-## Preview
+全新克隆后执行 `git lfs pull` 和 `python prepare.py`（Python 3.11+），将生成 site 目录。预览需通过 localhost 或 HTTPS 提供服务，支持 JavaScript MIME 与 Range。页面复用 UE Service Worker 实现隔离，不能直接以 file 协议运行。
 
-In a fresh clone with Python 3.11 or newer, run `git lfs pull`, then `python prepare.py`. The output is in `site/`.
-Serve it at localhost or HTTPS with JavaScript MIME types and support for byte-range requests. Opening index.html as a
-file will not work. The UE service worker establishes cross-origin isolation after the first navigation. Use the site
-directly in a top-level tab.
-
-## Play
-
-Press Enter or tap to launch. Use WASD to fly, mouse or arrows to aim, left mouse to fire, Space to dash, P or Esc to
-pause. Touch controls use two sticks and separate fire and dash buttons. Install through Chrome's menu or Safari's Share
-sheet. Allow the first load to complete before going offline. Use `?compat=1` for the adapter report or `?debug=1` for
-diagnostics.
-
-The repository contains the packaged game and deployment tooling only. Unreal Engine is a trademark or registered
-trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal Engine, Copyright 1998–2026, Epic
-Games, Inc. All rights reserved.
+Unreal Engine is a trademark or registered trademark of Epic Games, Inc. in the United States of America and elsewhere. Unreal Engine, Copyright 1998–2026, Epic Games, Inc. All rights reserved. Third-party models, textures and effects remain the property of their respective owners.
